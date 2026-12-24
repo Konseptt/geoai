@@ -66,7 +66,8 @@ def test_export_tiles_to_geojson_north_up_output_unchanged(tmp_path):
         '"properties": {"index": 7, "has_features": true, "tile_width_px": 4, '
         '"tile_height_px": 3, "stride_px": 2, "overlap_px": 2, "x": 2, '
         '"y": 1, "width": 4, "height": 3}}], "properties": {"crs": '
-        '"EPSG:3857", "total_tiles": 1, "source_raster_dimensions": [10, 8]}}'
+        '"EPSG:3857", "total_tiles": 1, "source_raster_dimensions": [10, 8]}, '
+        '"crs": {"type": "name", "properties": {"name": "EPSG:3857"}}}'
     )
     assert output.read_bytes() == main_output.encode()
     geometry = json.loads(output.read_text())["features"][0]["geometry"]

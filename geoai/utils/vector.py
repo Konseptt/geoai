@@ -446,6 +446,12 @@ def export_tiles_to_geojson(
             ),
         },
     }
+    # GeoJSON readers assume EPSG:4326 without this member
+    if src.crs:
+        geojson_collection["crs"] = {
+            "type": "name",
+            "properties": {"name": geojson_collection["properties"]["crs"]},
+        }
 
     # Create directory if it doesn't exist
     os.makedirs(os.path.dirname(os.path.abspath(output_path)) or ".", exist_ok=True)

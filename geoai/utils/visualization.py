@@ -1345,6 +1345,12 @@ def create_overview_image(
                 "source_raster_dimensions": [src.width, src.height],
             },
         }
+        # GeoJSON readers assume EPSG:4326 without this member
+        if src.crs:
+            geojson_collection["crs"] = {
+                "type": "name",
+                "properties": {"name": geojson_collection["properties"]["crs"]},
+            }
 
         # Save to file
         with open(geojson_path, "w") as f:
